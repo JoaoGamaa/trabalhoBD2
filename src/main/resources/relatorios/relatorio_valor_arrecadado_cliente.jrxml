@@ -1,0 +1,73 @@
+<!-- Created with Jaspersoft Studio version 7.0.6.final using JasperReports Library version 7.0.6-5d2a603fdc6b3db8f842a83383e594f41891534d  -->
+<jasperReport name="relatorio4" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="ac9ae5e6-b145-42f8-af5b-6ce7aa494115">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="vai dar certpo"/>
+	<parameter name="cod_cliente" class="java.lang.Integer"/>
+	<query language="SQL"><![CDATA[SELECT
+    cl.nom_cliente,
+    cl.cod_cliente_titular,
+    CASE WHEN cl.cod_cliente_titular IS NULL THEN 'Titular' ELSE 'Dependente' END AS tipo,
+    SUM(lc.val_locacao) AS total_gasto,
+    SUM(CASE WHEN lc.dat_devolucao IS NULL THEN lc.val_locacao ELSE 0 END) AS total_nao_pago
+FROM locacao lc
+JOIN cliente cl ON lc.cod_cliente = cl.cod_cliente
+WHERE cl.cod_cliente = $P{cod_cliente}
+   OR cl.cod_cliente_titular = $P{cod_cliente}
+GROUP BY cl.cod_cliente, cl.nom_cliente, cl.cod_cliente_titular
+ORDER BY cl.cod_cliente_titular NULLS FIRST]]></query>
+	<field name="nom_cliente" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nom_cliente"/>
+		<property name="com.jaspersoft.studio.field.label" value="nom_cliente"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cliente"/>
+	</field>
+	<field name="total_gasto" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="total_gasto"/>
+		<property name="com.jaspersoft.studio.field.label" value="total_gasto"/>
+	</field>
+	<field name="total_nao_pago" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="total_nao_pago"/>
+		<property name="com.jaspersoft.studio.field.label" value="total_nao_pago"/>
+	</field>
+	<background splitType="Stretch"/>
+	<title height="79" splitType="Stretch">
+		<element kind="staticText" uuid="116ccc9d-cb4d-41be-a6f3-a732ea667a74" x="210" y="30" width="140" height="30">
+			<text><![CDATA[Valor Arrecadado por Cliente]]></text>
+		</element>
+	</title>
+	<pageHeader height="66" splitType="Stretch"/>
+	<columnHeader height="61" splitType="Stretch">
+		<element kind="staticText" uuid="1bf31210-2b6f-4934-920b-c9aa93d288a3" x="0" y="10" width="100" height="30">
+			<text><![CDATA[nom_cliente]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="b5897cdc-9904-4eb3-8c65-d2a3d0803dea"/>
+		</element>
+		<element kind="staticText" uuid="de737f33-688b-4e6b-83d8-13152ed85d05" x="100" y="10" width="100" height="30">
+			<text><![CDATA[total_gasto]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="e91a0a18-0027-4c93-b461-3ac27f6cd604"/>
+		</element>
+		<element kind="staticText" uuid="ec8374e1-8546-4bc0-8d83-80209af8feab" x="200" y="10" width="100" height="30">
+			<text><![CDATA[total_nao_pago]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="222ee802-f9bc-4035-a50f-008d4f6151f4"/>
+		</element>
+		<element kind="line" uuid="8d696253-883c-494a-910e-5792193ce1f5" x="-20" y="40" width="595" height="1"/>
+	</columnHeader>
+	<detail>
+		<band height="125" splitType="Stretch">
+			<element kind="textField" uuid="9d038fd9-2303-4986-80a6-651d01e48cf1" x="0" y="10" width="100" height="30">
+				<expression><![CDATA[$F{nom_cliente}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="b5897cdc-9904-4eb3-8c65-d2a3d0803dea"/>
+			</element>
+			<element kind="textField" uuid="6f5db9f4-3f6d-422a-8b92-6b48b8d96326" x="100" y="10" width="100" height="30">
+				<expression><![CDATA[$F{total_gasto}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="e91a0a18-0027-4c93-b461-3ac27f6cd604"/>
+			</element>
+			<element kind="textField" uuid="658fdc01-d903-4969-9ca9-f4ede5d4373a" x="200" y="10" width="100" height="30">
+				<expression><![CDATA[$F{total_nao_pago}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="222ee802-f9bc-4035-a50f-008d4f6151f4"/>
+			</element>
+			<element kind="line" uuid="154e21dc-c2d7-48ef-9019-3b86481b2d04" x="-20" y="40" width="595" height="1"/>
+		</band>
+	</detail>
+	<columnFooter height="45" splitType="Stretch"/>
+	<pageFooter height="54" splitType="Stretch"/>
+	<summary height="42" splitType="Stretch"/>
+</jasperReport>

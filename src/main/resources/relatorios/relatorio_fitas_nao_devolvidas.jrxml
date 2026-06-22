@@ -1,0 +1,108 @@
+<!-- Created with Jaspersoft Studio version 7.0.6.final using JasperReports Library version 7.0.6-5d2a603fdc6b3db8f842a83383e594f41891534d  -->
+<jasperReport name="Blank_A4" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="a7d60f95-29f9-41f0-a8fe-04c009783d41">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="vai dar certpo"/>
+	<query language="SQL"><![CDATA[SELECT
+    cl.nom_cliente,
+    ft.cod_fita,
+    f.nom_filme,
+    lc.val_locacao
+FROM locacao lc
+JOIN cliente cl ON lc.cod_cliente = cl.cod_cliente
+JOIN fita ft ON lc.cod_fita = ft.cod_fita
+JOIN filme f ON ft.cod_filme = f.cod_filme
+WHERE lc.dat_devolucao IS NULL
+ORDER BY cl.nom_cliente, ft.cod_fita
+LIMIT 50 ]]></query>
+	<field name="nom_cliente" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nom_cliente"/>
+		<property name="com.jaspersoft.studio.field.label" value="nom_cliente"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cliente"/>
+	</field>
+	<field name="cod_fita" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="cod_fita"/>
+		<property name="com.jaspersoft.studio.field.label" value="cod_fita"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="fita"/>
+	</field>
+	<field name="nom_filme" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nom_filme"/>
+		<property name="com.jaspersoft.studio.field.label" value="nom_filme"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="filme"/>
+	</field>
+	<field name="val_locacao" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="val_locacao"/>
+		<property name="com.jaspersoft.studio.field.label" value="val_locacao"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="locacao"/>
+	</field>
+	<variable name="total_cliente" resetType="Group" calculation="Sum" resetGroup="nom_cliente" class="java.math.BigDecimal">
+		<expression><![CDATA[$F{val_locacao}]]></expression>
+	</variable>
+	<variable name="total_geral" calculation="Sum" class="java.math.BigDecimal">
+		<expression><![CDATA[$F{val_locacao}]]></expression>
+	</variable>
+	<group name="nom_cliente">
+		<expression><![CDATA[$F{nom_cliente}]]></expression>
+		<groupHeader>
+			<band height="32">
+				<element kind="textField" uuid="3361c9fc-4509-4d78-97a5-e7eac017c757" x="90" y="0" width="100" height="30">
+					<expression><![CDATA[$F{nom_cliente}]]></expression>
+				</element>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="50">
+				<element kind="textField" uuid="a7228646-d3b3-4787-824f-e0f42228bb59" x="80" y="0" width="100" height="30">
+					<expression><![CDATA[$V{total_cliente}]]></expression>
+				</element>
+				<element kind="staticText" uuid="f2f7728b-c1dc-472f-9a58-db51f1dc3a7a" x="-20" y="0" width="100" height="30">
+					<text><![CDATA[Total do Cliente:]]></text>
+				</element>
+				<element kind="line" uuid="633183a6-1e7e-42a4-949b-7fb8627cbe1e" x="-35" y="35" width="570" height="1"/>
+			</band>
+		</groupFooter>
+	</group>
+	<background splitType="Stretch"/>
+	<title height="79" splitType="Stretch">
+		<element kind="staticText" uuid="a7667615-7c4b-42e5-b6dc-51041015f326" x="23" y="27" width="100" height="30">
+			<text><![CDATA[Fitas Locadas e Não Devolvidas]]></text>
+		</element>
+	</title>
+	<columnHeader height="61" splitType="Stretch">
+		<element kind="staticText" uuid="2657e6f2-78b2-4296-a506-dfa9a2460130" x="360" y="10" width="100" height="30">
+			<text><![CDATA[Cód.Fita]]></text>
+		</element>
+		<element kind="staticText" uuid="400b9e71-f67b-418c-b157-fcdfed983814" x="-20" y="10" width="100" height="30">
+			<text><![CDATA[Filme]]></text>
+		</element>
+		<element kind="staticText" uuid="d414f3f6-703c-4d95-81fa-0ecf7d7d6d3e" x="210" y="10" width="100" height="30">
+			<text><![CDATA[Valor]]></text>
+		</element>
+		<element kind="staticText" uuid="601fb231-5c16-4f02-b2c6-9cae12ae441a" x="90" y="10" width="100" height="30">
+			<text><![CDATA[Nome Cliente:]]></text>
+		</element>
+	</columnHeader>
+	<detail>
+		<band height="32" splitType="Stretch">
+			<element kind="textField" uuid="a8e98f3c-e5f0-4137-bc1f-db049f218b07" x="200" y="0" width="100" height="30">
+				<expression><![CDATA[$F{val_locacao}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="09dc8381-594d-4306-b07a-8703ee510032"/>
+			</element>
+			<element kind="textField" uuid="05aed512-f222-4cd9-8593-4c23a3860664" x="360" y="0" width="100" height="30">
+				<expression><![CDATA[$F{cod_fita}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="e18da3d3-0ef4-41f6-9185-0e26aecdbe6f"/>
+			</element>
+			<element kind="textField" uuid="24deabd3-757a-4c7e-8d13-b66962e17419" x="-20" y="0" width="100" height="30">
+				<expression><![CDATA[$F{nom_filme}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="fdf3f3c1-d9ff-4525-87f3-2b66abc297d6"/>
+			</element>
+		</band>
+	</detail>
+	<summary height="43" splitType="Stretch">
+		<element kind="staticText" uuid="cc7b02f6-f64b-4400-a7ae-27dd0e295ea1" x="-20" y="0" width="100" height="30">
+			<text><![CDATA[Total Geral]]></text>
+		</element>
+		<element kind="textField" uuid="92c93ca9-f3b7-4e54-94e1-dc39f25b489b" x="80" y="0" width="100" height="30">
+			<expression><![CDATA[$V{total_geral}]]></expression>
+		</element>
+	</summary>
+</jasperReport>

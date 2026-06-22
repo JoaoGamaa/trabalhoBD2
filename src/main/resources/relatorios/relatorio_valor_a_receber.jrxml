@@ -1,0 +1,95 @@
+<!-- Created with Jaspersoft Studio version 7.0.6.final using JasperReports Library version 7.0.6-5d2a603fdc6b3db8f842a83383e594f41891534d  -->
+<jasperReport name="Blank_A4" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="46f81954-9179-484f-83a9-4d2ae05fe652">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="vai dar certpo"/>
+	<query language="SQL"><![CDATA[SELECT
+    EXTRACT(YEAR FROM lc.dat_locacao) AS ano,
+    EXTRACT(MONTH FROM lc.dat_locacao) AS mes,
+    cl.nom_cliente,
+    SUM(lc.val_locacao) AS total_nao_pago
+FROM locacao lc
+JOIN cliente cl ON lc.cod_cliente = cl.cod_cliente
+WHERE lc.dat_devolucao IS NULL
+GROUP BY ano, mes, cl.cod_cliente, cl.nom_cliente
+ORDER BY ano, mes, cl.nom_cliente
+]]></query>
+	<field name="ano" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="ano"/>
+		<property name="com.jaspersoft.studio.field.label" value="ano"/>
+	</field>
+	<field name="mes" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="mes"/>
+		<property name="com.jaspersoft.studio.field.label" value="mes"/>
+	</field>
+	<field name="nom_cliente" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nom_cliente"/>
+		<property name="com.jaspersoft.studio.field.label" value="nom_cliente"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cliente"/>
+	</field>
+	<field name="total_nao_pago" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="total_nao_pago"/>
+		<property name="com.jaspersoft.studio.field.label" value="total_nao_pago"/>
+	</field>
+	<variable name="total_mes" resetType="Group" calculation="Sum" resetGroup="mes" class="java.math.BigDecimal">
+		<expression><![CDATA[$F{total_nao_pago}]]></expression>
+	</variable>
+	<group name="ano">
+		<expression><![CDATA[$F{ano}]]></expression>
+		<groupHeader>
+			<band height="50">
+				<element kind="textField" uuid="df186da1-4e1b-40ea-9aeb-a260a5faecc1" x="130" y="11" width="100" height="30">
+					<expression><![CDATA[$F{ano}]]></expression>
+				</element>
+				<element kind="textField" uuid="3fec53e6-987e-4245-8f6d-83525b42069b" x="227" y="10" width="100" height="30">
+					<expression><![CDATA[$F{mes}]]></expression>
+				</element>
+			</band>
+		</groupHeader>
+	</group>
+	<group name="mes">
+		<expression><![CDATA[$F{mes}]]></expression>
+		<groupFooter>
+			<band height="73">
+				<element kind="textField" uuid="17ba26d6-f448-4405-891a-aa6144c10433" x="227" y="0" width="100" height="30">
+					<expression><![CDATA[$V{total_mes}]]></expression>
+				</element>
+				<element kind="staticText" uuid="953e7c37-767a-475a-a146-84616ba753cc" x="127" y="0" width="100" height="30">
+					<text><![CDATA[Valor Total Mês:]]></text>
+				</element>
+				<element kind="line" uuid="3b051990-f3f7-4388-a103-839cf9e6f64f" x="-20" y="20" width="580" height="1"/>
+			</band>
+		</groupFooter>
+	</group>
+	<background splitType="Stretch"/>
+	<title height="79" splitType="Stretch"/>
+	<pageHeader height="35" splitType="Stretch"/>
+	<columnHeader height="79" splitType="Stretch">
+		<element kind="line" uuid="49faf955-9316-49e7-bf59-f545786d0147" x="-20" y="30" width="580" height="1"/>
+		<element kind="staticText" uuid="7443173f-bfa7-4a76-be17-ef5198170c5d" x="127" y="38" width="100" height="30">
+			<text><![CDATA[Ano:]]></text>
+		</element>
+		<element kind="staticText" uuid="1019cedf-4a80-4dd8-9b07-3d98610acb3d" x="227" y="40" width="100" height="30">
+			<text><![CDATA[Mês:]]></text>
+		</element>
+		<element kind="staticText" uuid="4695e985-1ecd-42e5-aca6-154b22dbb95b" x="0" y="38" width="100" height="30">
+			<text><![CDATA[Nome:]]></text>
+		</element>
+		<element kind="staticText" uuid="1090d750-cfe1-47f0-89c6-ed0cd4a8395a" x="327" y="38" width="100" height="30">
+			<text><![CDATA[Total Não Pago:]]></text>
+		</element>
+	</columnHeader>
+	<detail>
+		<band height="40" splitType="Stretch">
+			<element kind="textField" uuid="df352972-c177-40b8-835b-d872e82e96fd" x="0" y="-1" width="100" height="30">
+				<expression><![CDATA[$F{nom_cliente}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="9d7cdc3f-2a02-420b-996d-751c0c0c9ab2"/>
+			</element>
+			<element kind="textField" uuid="e7ba6c71-7e72-4ecf-915a-a851cb755467" x="330" y="0" width="100" height="30">
+				<expression><![CDATA[$F{total_nao_pago}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="6e090364-3a0c-4b09-b47f-492d4152509c"/>
+			</element>
+			<element kind="line" uuid="3d0270ce-136f-4ada-a826-91455c5068ef" x="-30" y="39" width="580" height="1"/>
+			<element kind="line" uuid="01c9068c-d393-4bb6-9856-93b7445e8693" x="-40" y="-1" width="580" height="1"/>
+		</band>
+	</detail>
+</jasperReport>

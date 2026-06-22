@@ -1,0 +1,71 @@
+<!-- Created with Jaspersoft Studio version 7.0.6.final using JasperReports Library version 7.0.6-5d2a603fdc6b3db8f842a83383e594f41891534d  -->
+<jasperReport name="relatorio3" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="90f344ae-56f5-4e65-83d6-ba820f4abf3e">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="vai dar certpo"/>
+	<parameter name="data_inicio" class="java.sql.Timestamp"/>
+	<parameter name="data_fim" class="java.sql.Timestamp"/>
+	<query language="SQL"><![CDATA[SELECT
+    EXTRACT(YEAR FROM lc.dat_devolucao) AS ano,
+    EXTRACT(MONTH FROM lc.dat_devolucao) AS mes,
+    SUM(lc.val_locacao) AS valor_arrecadado
+FROM locacao lc
+WHERE lc.dat_devolucao IS NOT NULL
+    AND lc.dat_devolucao >= $P{data_inicio}
+    AND lc.dat_devolucao <= $P{data_fim}
+GROUP BY ano, mes
+ORDER BY ano, mes
+]]></query>
+	<field name="ano" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="ano"/>
+		<property name="com.jaspersoft.studio.field.label" value="ano"/>
+	</field>
+	<field name="mes" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="mes"/>
+		<property name="com.jaspersoft.studio.field.label" value="mes"/>
+	</field>
+	<field name="valor_arrecadado" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="valor_arrecadado"/>
+		<property name="com.jaspersoft.studio.field.label" value="valor_arrecadado"/>
+	</field>
+	<background splitType="Stretch"/>
+	<title height="79" splitType="Stretch">
+		<element kind="staticText" uuid="1cd7786d-7d1d-47a2-9faf-a65f3c3ef1e5" x="200" y="24" width="151" height="30">
+			<text><![CDATA[Valor Arrecadado por Perodo]]></text>
+		</element>
+	</title>
+	<pageHeader height="35" splitType="Stretch">
+		<element kind="line" uuid="c5201f53-5ac1-4356-9dac-43d2bce2105b" x="-30" y="34" width="605" height="1"/>
+	</pageHeader>
+	<columnHeader height="61" splitType="Stretch">
+		<element kind="staticText" uuid="30366568-8e36-41a2-8834-509641d3f7b4" x="0" y="0" width="100" height="30">
+			<text><![CDATA[ano]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="0400c5ec-fbca-4e53-8918-4ca05a8ec9de"/>
+		</element>
+		<element kind="staticText" uuid="575d9980-469b-4c46-a5b0-d8d5ad23d11f" x="100" y="0" width="100" height="30">
+			<text><![CDATA[mes]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="4f6769a6-cecc-47ac-9c9e-648dfb472ae5"/>
+		</element>
+		<element kind="staticText" uuid="513887b2-87bc-41f0-86f4-2909f14dfa45" x="200" y="0" width="100" height="30">
+			<text><![CDATA[valor_arrecadado]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="c40325af-8114-427a-a2a7-8d88adc172ee"/>
+		</element>
+		<element kind="line" uuid="178dfaf2-5fdf-46c2-9fcf-65fb1dec6b50" x="-30" y="27" width="605" height="1"/>
+	</columnHeader>
+	<detail>
+		<band height="39" splitType="Stretch">
+			<element kind="textField" uuid="79c02668-021c-41bb-b946-7146676b0c42" x="0" y="0" width="100" height="30">
+				<expression><![CDATA[$F{ano}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="0400c5ec-fbca-4e53-8918-4ca05a8ec9de"/>
+			</element>
+			<element kind="textField" uuid="26070c68-254d-472c-b30d-d38cf40f6cf5" x="100" y="0" width="100" height="30">
+				<expression><![CDATA[$F{mes}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="4f6769a6-cecc-47ac-9c9e-648dfb472ae5"/>
+			</element>
+			<element kind="textField" uuid="da9f28b2-aa1a-4b75-b5a3-0c0c9b52aa01" x="200" y="0" width="100" height="30">
+				<expression><![CDATA[$F{valor_arrecadado}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="c40325af-8114-427a-a2a7-8d88adc172ee"/>
+			</element>
+			<element kind="line" uuid="0419506c-fa35-4841-8940-9e0b7baf2a4f" x="-25" y="26" width="605" height="1"/>
+		</band>
+	</detail>
+</jasperReport>
